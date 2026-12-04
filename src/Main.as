@@ -1,6 +1,7 @@
 void Main() {
     // Day1Part1();
     // Day1Part2();
+    Day2Part1();
 }
 
 void Day1Part1() {
@@ -132,4 +133,38 @@ void Day1Part2() {
     }
 
     print("total: " + total);
+}
+
+void Day2Part1() {
+    IO::FileSource file("assets/day2.txt");
+    const string input = file.ReadToEnd().Trim();
+    print("input length: " + input.Length);
+
+    uint16 pos = 0;
+    for (uint i = 0; i < input.Length; i++) {
+        uint8 current = pos % 6;  // r0, o1, y2, g3, b4, v5
+
+        switch (input[i]) {
+            case 0x72:  // r
+                pos += 6 - current;
+                break;
+            case 0x6f:  // o
+                pos += (current > 0 ? 7 : 1) - current;
+                break;
+            case 0x79:  // y
+                pos += (current > 1 ? 8 : 2) - current;
+                break;
+            case 0x67:  // g
+                pos += (current > 2 ? 9 : 3) - current;
+                break;
+            case 0x62:  // b
+                pos += (current > 3 ? 10 : 4) - current;
+                break;
+            case 0x76:  // v
+                pos += (current > 4 ? 11 : 5) - current;
+                break;
+        }
+    }
+
+    print("pos: " + pos);
 }
