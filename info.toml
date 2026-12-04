@@ -1,0 +1,8 @@
+[meta]
+name = "Advent of Code 2026"
+author = "Ezio"
+category = "Developer"
+version = "0.0.0"
+
+[script]
+timeout = 10000
