@@ -2,7 +2,8 @@ void Main() {
     // Day1Part1();
     // Day1Part2();
     // Day2Part1();
-    Day2Part2();
+    // Day2Part2();
+    Day3Part1();
 }
 
 void Day1Part1() {
@@ -223,7 +224,7 @@ void Day2Part2() {
     // yes, below can be optimized away
 
     uint16 pos = 0;
-    for (int i = 0; i < chars.Length; i++) {
+    for (uint i = 0; i < chars.Length; i++) {
         uint8 current = pos % 6;  // r0, o1, y2, g3, b4, v5
 
         switch (chars[i]) {
@@ -249,4 +250,46 @@ void Day2Part2() {
     }
 
     print("pos: " + pos);
+}
+
+void Day3Part1() {
+    IO::FileSource file("assets/day3.txt");
+    const string input = file.ReadToEnd().Trim();
+    print("input length: " + input.Length);
+
+    string[]@ lines = input.Split("\n");
+    print("lines: " + lines.Length);
+
+    string old;
+    bool[] new;
+    bool[][] grid;
+    for (uint i = 0; i < lines.Length; i++) {
+        old = lines[i];
+        new = {};
+        for (int j = 0; j < old.Length; j++) {
+            new.InsertLast(old[j] == 0x23);  // #
+        }
+        grid.InsertLast(new);
+    }
+
+    uint count = 0;
+    for (uint i = 0; i < grid.Length - 1; i++) {
+        const bool[] row = grid[i];
+        for (uint j = 0; j < row.Length; j++) {
+            if (row[j]) {
+                for (uint k = j + 1; k < row.Length; k++) {
+                    if (true
+                        and row[k]
+                        and k - j <= grid.Length - i - 1
+                        and grid[i + k - j][j]
+                        and grid[i + k - j][k]
+                    ) {
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+
+    print("squares: " + count);
 }
