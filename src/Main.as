@@ -3,7 +3,8 @@ void Main() {
     // Day1Part2();
     // Day2Part1();
     // Day2Part2();
-    Day3Part1();
+    // Day3Part1();
+    Day3Part2();
 }
 
 void Day1Part1() {
@@ -292,4 +293,104 @@ void Day3Part1() {
     }
 
     print("squares: " + count);
+}
+
+void Day3Part2() {
+    IO::FileSource file("assets/day3.txt");
+    const string input = file.ReadToEnd().Trim();
+    print("input length: " + input.Length);
+
+    string[]@ lines = input.Split("\n");
+    print("lines: " + lines.Length);
+
+    string old;
+    bool[] new;
+    bool[][] grid;
+    for (uint i = 0; i < lines.Length; i++) {
+        old = lines[i];
+        new = {};
+        for (int j = 0; j < old.Length; j++) {
+            new.InsertLast(old[j] == 0x23);  // #
+        }
+        grid.InsertLast(new);
+    }
+
+    uint count = 0;
+    uint slantCount = 0;
+    uint slantPerfectCount = 0;
+    for (uint rowNum = 0; rowNum < grid.Length - 1; rowNum++) {
+        const bool[] row = grid[rowNum];
+        for (uint colNum = 0; colNum < row.Length; colNum++) {
+            if (row[colNum]) {
+                for (uint colNum2 = colNum + 1; colNum2 < row.Length; colNum2++) {
+                    if (true
+                        and row[colNum2]
+                        and colNum2 - colNum <= grid.Length - rowNum - 1
+                        and grid[rowNum + colNum2 - colNum][colNum]
+                        and grid[rowNum + colNum2 - colNum][colNum2]
+                    ) {
+                        count++;
+                        // print(
+                        //     "ortho at ("
+                        //     + colNum + "," + rowNum + "), ("
+                        //     + colNum2 + "," + rowNum + "), ("
+                        //     + colNum + "," + (rowNum + colNum2 - colNum) + "), ("
+                        //     + colNum2 + "," + (rowNum + colNum2 - colNum) + ")"
+                        // );
+                    }
+                }
+
+                const uint maxPoint2Row = grid.Length - (grid.Length - rowNum) / 2;
+                for (uint rowNum2 = rowNum + 1; rowNum2 <= maxPoint2Row; rowNum2++) {
+                    const int rowDiff = rowNum2 - rowNum;
+                    const bool[] row2 = grid[rowNum2];
+                    for (uint colNum2 = 0; colNum2 < row2.Length; colNum2++) {
+                        const int colDiff = colNum2 - colNum;
+                        if (true
+                            and row2[colNum2]
+                            and colDiff != 0
+                        ) {
+                            const uint rowNum3 = rowNum + Math::Abs(colDiff);
+                            const int colNum3 = colNum + (rowDiff * (colDiff < 0 ? 1 : -1));
+                            const int rowNum4 = rowNum3 + rowDiff;
+                            const int colNum4 = colNum3 + colDiff;
+                            if (true
+                                and rowNum3 >= rowNum2  // prevents double counting
+
+                                and rowNum3 >= 0
+                                and uint(rowNum3) < grid.Length
+                                and colNum3 >= 0
+                                and uint(colNum3) < grid[rowNum3].Length
+                                and grid[rowNum3][colNum3]
+
+                                and rowNum3 + rowDiff >= 0
+                                and uint(rowNum4) < grid.Length
+                                and colNum4 >= 0
+                                and uint(colNum4) < grid[rowNum4].Length
+                                and grid[rowNum4][colNum4]
+                            ) {
+                                if (rowNum3 == rowNum2) {
+                                    slantPerfectCount++;
+                                } else {
+                                    slantCount++;
+                                }
+                                // print(
+                                //     (rowNum3 == rowNum2 ? "sperf" : "slant") + " at ("
+                                //     + colNum  + "," + rowNum  + "), ("
+                                //     + colNum2 + "," + rowNum2 + "), ("
+                                //     + colNum3 + "," + rowNum3 + "), ("
+                                //     + colNum4 + "," + rowNum4 + ")"
+                                // );
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    print("ortho: " + count);
+    print("slant: " + slantCount);
+    print("sperf: " + slantPerfectCount);
+    print("total: " + (count + slantCount + (slantPerfectCount / 2)));
 }
