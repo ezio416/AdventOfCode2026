@@ -4,7 +4,8 @@ void Main() {
     // Day2Part1();
     // Day2Part2();
     // Day3Part1();
-    Day3Part2();
+    // Day3Part2();
+    Day4Part1();
 }
 
 void Day1Part1() {
@@ -393,4 +394,304 @@ void Day3Part2() {
     print("slant: " + slantCount);
     print("sperf: " + slantPerfectCount);
     print("total: " + (count + slantCount + (slantPerfectCount / 2)));
+}
+
+void Day4Part1() {
+    IO::FileSource file("assets/day4.txt");
+    string[]@ lines = file.ReadToEnd().Trim().Split("\n");
+    print("lines: " + lines.Length);
+
+    string  code, line;
+    uint8[] diff;
+    uint    j, k, l, m, n, o, p;
+    uint8   min;
+    int     q;
+    uint    totalInstructions = 0;
+
+    for (uint i = 0; i < lines.Length; i++) {
+        line = lines[i];
+
+        if (Regex::IsMatch(line, "^(?:[r\\?]+|[o\\?]+|[y\\?]+|[g\\?]+|[b\\?]+|[v\\?]+)$")) {
+            totalInstructions += 1;
+
+        } else if (line.Length == 2) {
+            totalInstructions += 2;
+
+        } else {
+            diff = {};
+            for (q = 0; q < line.Length; q++) {
+                if (true
+                    and line[q] != 0x3f  // "?"
+                    and diff.Find(line[q]) == -1
+                ) {
+                    diff.InsertLast(line[q]);
+                }
+            }
+
+            min = 0;
+            code = "  ";
+            for (j = 0; j < diff.Length; j++) {  // 2
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    if (true
+                        and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                        and _Day4CodesMatch(line, Text::Repeat(code, 4).SubStr(0, line.Length))
+                    ) {
+                        min = 2;
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            if (min != 0) {
+                totalInstructions += min;
+                continue;
+            }
+
+            if (line.Length == 3) {
+                totalInstructions += 3;
+                continue;
+            }
+
+            code = "   ";
+            for (j = 0; j < diff.Length; j++) {
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    for (l = 0; l < diff.Length; l++) {
+                        code[2] = diff[l];
+                        if (true
+                            and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                            and _Day4CodesMatch(line, Text::Repeat(code, 3).SubStr(0, line.Length))
+                        ) {
+                            min = 3;
+                            break;
+                        }
+                    }
+                    if (min != 0) {
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            if (min != 0) {
+                totalInstructions += min;
+                continue;
+            }
+
+            if (line.Length == 4) {
+                totalInstructions += 4;
+                continue;
+            }
+
+            code = "    ";
+            for (j = 0; j < diff.Length; j++) {
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    for (l = 0; l < diff.Length; l++) {
+                        code[2] = diff[l];
+                        for (m = 0; m < diff.Length; m++) {
+                            code[3] = diff[m];
+                            if (true
+                                and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                                and _Day4CodesMatch(line, Text::Repeat(code, 2).SubStr(0, line.Length))
+                            ) {
+                                min = 4;
+                                break;
+                            }
+                        }
+                        if (min != 0) {
+                            break;
+                        }
+                    }
+                    if (min != 0) {
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            if (min != 0) {
+                totalInstructions += min;
+                continue;
+            }
+
+            if (line.Length == 5) {
+                totalInstructions += 5;
+                continue;
+            }
+
+            code = "     ";
+            for (j = 0; j < diff.Length; j++) {
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    for (l = 0; l < diff.Length; l++) {
+                        code[2] = diff[l];
+                        for (m = 0; m < diff.Length; m++) {
+                            code[3] = diff[m];
+                            for (n = 0; n < diff.Length; n++) {
+                                code[4] = diff[n];
+                                if (true
+                                    and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                                    and _Day4CodesMatch(line, Text::Repeat(code, 2).SubStr(0, line.Length))
+                                ) {
+                                    min = 5;
+                                    break;
+                                }
+                            }
+                            if (min != 0) {
+                                break;
+                            }
+                        }
+                        if (min != 0) {
+                            break;
+                        }
+                    }
+                    if (min != 0) {
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            if (min != 0) {
+                totalInstructions += min;
+                continue;
+            }
+
+            if (line.Length == 6) {
+                totalInstructions += 6;
+                continue;
+            }
+
+            code = "      ";
+            for (j = 0; j < diff.Length; j++) {
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    for (l = 0; l < diff.Length; l++) {
+                        code[2] = diff[l];
+                        for (m = 0; m < diff.Length; m++) {
+                            code[3] = diff[m];
+                            for (n = 0; n < diff.Length; n++) {
+                                code[4] = diff[n];
+                                for (o = 0; o < diff.Length; o++) {
+                                    code[5] = diff[o];
+                                    if (true
+                                        and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                                        and _Day4CodesMatch(line, Text::Repeat(code, 2).SubStr(0, line.Length))
+                                    ) {
+                                        min = 6;
+                                        break;
+                                    }
+                                }
+                                if (min != 0) {
+                                    break;
+                                }
+                            }
+                            if (min != 0) {
+                                break;
+                            }
+                        }
+                        if (min != 0) {
+                            break;
+                        }
+                    }
+                    if (min != 0) {
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            if (min != 0) {
+                totalInstructions += min;
+                continue;
+            }
+
+            if (line.Length == 7) {
+                totalInstructions += 7;
+                continue;
+            }
+
+            code = "       ";
+            for (j = 0; j < diff.Length; j++) {
+                code[0] = diff[j];
+                for (k = 0; k < diff.Length; k++) {
+                    code[1] = diff[k];
+                    for (l = 0; l < diff.Length; l++) {
+                        code[2] = diff[l];
+                        for (m = 0; m < diff.Length; m++) {
+                            code[3] = diff[m];
+                            for (n = 0; n < diff.Length; n++) {
+                                code[4] = diff[n];
+                                for (o = 0; o < diff.Length; o++) {
+                                    code[5] = diff[o];
+                                    for (p = 0; p < diff.Length; p++) {
+                                        code[6] = diff[p];
+                                        if (true
+                                            and !Regex::IsMatch(code, "^(?:r+|o+|y+|g+|b+|v+)$")
+                                            and _Day4CodesMatch(line, Text::Repeat(code, 2).SubStr(0, line.Length))
+                                        ) {
+                                            min = 7;
+                                            break;
+                                        }
+                                    }
+                                    if (min != 0) {
+                                        break;
+                                    }
+                                }
+                                if (min != 0) {
+                                    break;
+                                }
+                            }
+                            if (min != 0) {
+                                break;
+                            }
+                        }
+                        if (min != 0) {
+                            break;
+                        }
+                    }
+                    if (min != 0) {
+                        break;
+                    }
+                }
+                if (min != 0) {
+                    break;
+                }
+            }
+
+            totalInstructions += (min != 0 ? min : 8);
+        }
+    }
+
+    print("total: " + totalInstructions);
+}
+
+bool _Day4CodesMatch(const string&in a, const string&in b) {
+    for (int i = 0; i < a.Length; i++) {
+        if (true
+            and a[i] != 0x3f  // "?"
+            and a[i] != b[i]
+        ) {
+            return false;
+        }
+    }
+    return true;
 }
